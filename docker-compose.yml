@@ -1,0 +1,10 @@
+services:
+  pyspark-etl:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: taller-pyspark-etl
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["python", "src/main.py"]

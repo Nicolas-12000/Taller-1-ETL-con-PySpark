@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Spark / logs / temporary data
+metastore_db/
+spark-warehouse/
+derby.log
+*.log
+data/intermediate/
+
+# Dataset crudo (se descarga automáticamente en tiempo de ejecución)
+# Nunca versionar archivos de datos grandes
+data/raw/*.xlsx
+data/raw/*.xls
+data/raw/*.csv
+# Excel suelto en la raíz del proyecto (copia legacy)
+/*.xlsx
+/*.xls
+# Excepción: conservar los marcadores de directorio vacío
+!data/raw/.gitkeep
+!data/intermediate/.gitkeep
+
+# Docker overrides
+docker-compose.override.yml
