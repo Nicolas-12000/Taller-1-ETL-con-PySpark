@@ -1,17 +1,6 @@
-FROM python:3.11-slim
+# Imagen Spark standalone – no ejecuta código del proyecto.
+# El código Python corre en el venv local de la máquina host.
+FROM apache/spark:3.5.8
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends openjdk-17-jre-headless \
-    && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-CMD ["python", "src/main.py"]
+# Exponer puertos del master y la UI
+EXPOSE 7077 8080 4040

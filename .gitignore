@@ -39,9 +39,9 @@ data/intermediate/
 data/raw/*.xlsx
 data/raw/*.xls
 data/raw/*.csv
-# Excel suelto en la raíz del proyecto (copia legacy)
-/*.xlsx
-/*.xls
+
+results
+
 # Excepción: conservar los marcadores de directorio vacío
 !data/raw/.gitkeep
 !data/intermediate/.gitkeep

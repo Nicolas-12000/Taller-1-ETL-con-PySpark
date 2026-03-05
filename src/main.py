@@ -42,9 +42,13 @@ def build_config(args: argparse.Namespace) -> PipelineConfig:
 
 
 def create_spark_session(app_name: str) -> SparkSession:
+    import os
+    # Si SPARK_MASTER está definido (ej: spark://localhost:7077) usa el clúster Docker;
+    # si no, corre en modo local (útil para desarrollo sin Docker).
+    master = os.environ.get("SPARK_MASTER", "local[*]")
     return (
         SparkSession.builder.appName(app_name)
-        .master("local[*]")
+        .master(master)
         .config("spark.sql.session.timeZone", "UTC")
         .getOrCreate()
     )
